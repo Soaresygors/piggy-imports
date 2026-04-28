@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-piggy-dark font-sans antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tipografia headline estilo Apple */
+.headline {
+  @apply font-semibold tracking-tight;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar custom (estilo Apple) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d2d2d7;
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #86868b;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* Focus ring custom */
+*:focus-visible {
+  outline: 2px solid #0f1a2e;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Suaviza qualquer mudança de cor/transform no app */
+button,
+a,
+input,
+select,
+textarea {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Slider customizado da bateria (Trade-In) */
+.slider-piggy {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.slider-piggy::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #0f1a2e;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 26, 46, 0.3);
+  transition: transform 0.2s ease;
+}
+.slider-piggy::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.slider-piggy::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: #0f1a2e;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Animação confete */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
